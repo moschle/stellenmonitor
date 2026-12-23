@@ -10,7 +10,7 @@ import urllib.request
 import urllib.robotparser
 
 NAME = "stellenmonitor/1.0 (+https://github.com/moschle/stellenmonitor)"
-GRENZE = 15_000_000
+GRENZE = 80_000_000             # der Feed von service.bund.de ist größer als man denkt
 PAUSE = 1.0                     # Sekunden zwischen zwei Abrufen beim selben Server
 
 _regeln: dict[str, urllib.robotparser.RobotFileParser] = {}

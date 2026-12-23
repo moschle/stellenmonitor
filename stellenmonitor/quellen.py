@@ -21,6 +21,10 @@ BA = "https://rest.arbeitsagentur.de/jobboerse/jobsuche-service"
 BA_KOPF = {"X-API-Key": "jobboerse-jobsuche"}       # der öffentliche Schlüssel der Jobsuche, kein Geheimnis
 
 
+# Beiwerk um den Titel, meist für Vorleseprogramme: „Lesen Sie den Artikel: … mehr“
+BEIWERK = re.compile(r"^(lesen sie (den artikel|mehr)|weiterlesen|mehr (über|zu|erfahren))\s*:?\s+|\s+(mehr|weiterlesen)$", re.I)
+
+
 class NichtsGefunden(Exception):
     pass
 
@@ -58,7 +62,7 @@ def _links(adresse: str, muster: re.Pattern) -> dict[str, dict]:
     treffer = {}
     for ziel, text, titel in p.links:
         url = urllib.parse.urldefrag(urllib.parse.urljoin(adresse, ziel))[0]
-        name = netz.klartext(text)
+        name = BEIWERK.sub("", netz.klartext(text))
         if len(name) < 12:                              # „mehr“, „PDF“, „hier“
             name = netz.klartext(titel) or urllib.parse.unquote(url.rstrip("/").rsplit("/", 1)[-1])
             name = re.sub(r"\.\w{2,4}$", "", name).replace("-", " ").replace("_", " ")

@@ -127,6 +127,11 @@ def main(argv: list[str] | None = None) -> int:
             print(f"\n{q['name']}: {ausfaelle.get(q['name']) or len(eigene)}")
             for s in eigene[:5]:
                 print(f"  {s['titel'][:100]}\n    {s['url']}")
+            if eigene:
+                vorher = len(eigene[0]["text"])
+                quellen.lies_ganz(eigene[0])
+                gelesen = len(eigene[0]["text"])
+                print("  Ausschreibung der ersten: " + (f"{gelesen} Zeichen" if gelesen > vorher else "nicht lesbar, nur die Übersicht"))
         return 1 if ausfaelle else 0
 
     sichere = (lambda: None) if a.vorschau else (lambda: schreib_stand(c["daten"], stand, heute))

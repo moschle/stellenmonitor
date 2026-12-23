@@ -90,7 +90,7 @@ def test_feed(web):
 def test_seite_blaettert_und_findet_titel(web):
     def seiten(_):
         n = int(web.requests[-1][0].partition("page=")[2] or 1)
-        links = {1: '<a href="/job/eins#x"><img></a><a href="/job/eins"><b>Leitung</b> des Archivs</a><a href="/impressum">Impressum und mehr</a>',
+        links = {1: '<a href="/job/eins#x"><img></a><a href="/job/eins">Lesen Sie den Artikel: <b>Leitung</b> des Archivs mehr</a><a href="/impressum">Impressum und mehr</a>',
                  2: '<a href="/job/zwei-tolle-stelle.pdf">PDF</a>'}.get(n, '<a href="/job/eins">Leitung des Archivs</a>')
         return 200, links.encode()
     web.pages["/jobs"] = seiten
