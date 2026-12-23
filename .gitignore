@@ -1,0 +1,10 @@
+.env
+*.egg-info/
+__pycache__/
+.pytest_cache/
+.venv/
+build/
+
+# Dein Eigenes. In einer privaten Kopie, die bei GitHub läuft, die folgenden zwei Zeilen löschen.
+/stellenmonitor.toml
+/daten/

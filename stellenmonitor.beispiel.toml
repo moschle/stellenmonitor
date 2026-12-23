@@ -1,0 +1,62 @@
+# Wer du bist und was du suchst, in eigenen Worten. Claude liest das und die Ausschreibung und vergleicht beides.
+# Je konkreter die Grenzen, desto besser: Orte, Stunden, was du sicher nicht kannst oder willst.
+profil = """
+M.A. Geschichte, zwei Jahre Museumspädagogik in Teilzeit, davor Praktika in zwei Archiven.
+Sprachen: Deutsch, Englisch fließend, Polnisch Grundkenntnisse. Keine Promotion, kein Führerschein.
+Ich suche: Museen, Gedenkstätten, Archive, Kulturverwaltung, politische Bildung.
+Ort: Berlin und Potsdam. Woanders nur, wenn überwiegend Homeoffice möglich ist.
+Umfang: 20 bis 32 Stunden. Keine unbezahlten Praktika.
+"""
+ab = 6                  # ab so vielen von 10 Punkten kommt eine Stelle in die Mail
+hoechstens = 60         # so viele Stellen liest Claude je Lauf, die mit den meisten Stichwortpunkten zuerst
+
+# Steht einer dieser Begriffe im Titel, ist die Stelle sofort draußen. * steht für beliebige Buchstaben.
+ausschluss = ["werkstudent*", "praktik*", "azubi*", "*ingenieur*", "professur*", "chefarzt*"]
+
+# Stichwörter bestimmen die Reihenfolge. Ohne Claude entscheiden sie allein: Ab ab_stichwort Punkten kommt die Stelle mit.
+ab_stichwort = 3
+
+[[stichwort]]
+punkte = 3
+begriffe = ["museum*", "gedenkstätte*", "archiv*", "ausstellung*", "kurator*"]
+
+[[stichwort]]
+punkte = 1
+begriffe = ["geschichte", "historisch*", "bildung*", "kultur*", "volontariat*"]
+
+# --- Quellen: feed (RSS/Atom), arbeitsagentur, seite (jede Webseite mit Links auf Stellen) ---
+
+[[quelle]]
+name = "Arbeitsagentur"
+art = "arbeitsagentur"
+suche = ["Museum", "Archiv", "Gedenkstätte"]
+ort = "Berlin"          # ohne ort bundesweit
+umkreis = 40
+tage = 21               # nichts Älteres
+
+[[quelle]]
+name = "service.bund.de"
+art = "feed"
+url = "https://www.service.bund.de/Content/Globals/Functions/RSSFeed/RSSGenerator_Stellen.xml"
+
+[[quelle]]
+name = "H-Soz-Kult"
+art = "feed"
+url = "https://www.hsozkult.de/job/rss"
+
+[[quelle]]
+name = "Museumsbund"
+art = "seite"
+url = "https://www.museumsbund.de/stellenangebote/"
+muster = "/stellenangebote/[a-z0-9-]{12,}"      # so sehen die Adressen der einzelnen Stellen aus (regulärer Ausdruck)
+# seiten = 5            # blättert mit ?page=2 … weiter
+# nur = "volontariat"   # nur Titel, auf die das passt
+
+[mail]
+smtp = "smtp.gmail.com"
+# smtp_port = 587       # sonst 465
+# an = "ich@example.org"        # sonst an das eigene Konto
+
+[claude]
+modell = "claude-haiku-5-5"
+aufwand = "low"

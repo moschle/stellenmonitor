@@ -1,0 +1,38 @@
+# Läuft jeden Morgen. Nur für die eigene PRIVATE Kopie: Profil und Stand liegen im Repository.
+# Einschalten mit der Variable STELLENMONITOR = an (Settings > Secrets and variables > Actions).
+name: Stellenmonitor
+on:
+  schedule:
+    - cron: "23 5 * * *"        # UTC; GitHub kommt oft einige Minuten später
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: stellenmonitor
+jobs:
+  stellen:
+    if: vars.STELLENMONITOR == 'an'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Halt, wenn diese Kopie öffentlich ist
+        run: test "$(gh api "repos/$GITHUB_REPOSITORY" --jq .private)" = true
+        env:
+          GH_TOKEN: ${{ github.token }}
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - run: pip install .
+      - run: stellenmonitor
+        env:
+          MAIL_NAME: ${{ secrets.MAIL_NAME }}
+          MAIL_PASSWORT: ${{ secrets.MAIL_PASSWORT }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+      - name: Stand merken
+        if: ${{ !cancelled() }}
+        run: |
+          test -f daten/stand.json || exit 0
+          git add -f daten
+          git diff --cached --quiet && exit 0
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m "Stand"
+          git push

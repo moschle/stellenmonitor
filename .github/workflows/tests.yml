@@ -1,0 +1,20 @@
+name: Tests
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python: ["3.11", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - run: pip install ".[test]"
+      - run: pytest
+      # die echten Quellen; eine, die ausfällt, darf den Rest nicht aufhalten
+      - run: stellenmonitor -c stellenmonitor.beispiel.toml --quellen || true
+      - run: stellenmonitor -c stellenmonitor.beispiel.toml --vorschau vorschau && head -c 3000 vorschau/mail.txt
