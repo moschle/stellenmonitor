@@ -64,7 +64,7 @@ def stelle(titel, text="", quelle="A", kennung=None, **mehr):
 
 
 def test_beispiel_ist_gueltig_und_fehler_sind_verstaendlich(tmp_path):
-    assert len(lade(WURZEL / "stellenmonitor.beispiel.toml")["quelle"]) == 4
+    assert len(lade(WURZEL / "stellenmonitor.beispiel.toml")["quelle"]) == 3
     p = tmp_path / "x.toml"
     for text, wort in (("", "quelle"), ("[[quelle]]\nname='a'\nart='fax'", "feed"), ("[[quelle]]\nname='a'\nart='seite'\nurl='x'", "muster"),
                        ("[[quelle]]\nname='a'\nart='seite'\nurl='x'\nmuster='('", "muster"), ("minimum=3", "minimum")):

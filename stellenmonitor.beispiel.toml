@@ -34,11 +34,13 @@ ort = "Berlin"          # ohne ort bundesweit
 umkreis = 40
 tage = 21               # nichts Älteres
 
-[[quelle]]
-name = "service.bund.de"
-art = "feed"
-url = "https://www.service.bund.de/Content/Globals/Functions/RSSFeed/RSSGenerator_Stellen.xml"
-nur = "museum|archiv|gedenk|kultur|geschicht|ausstellung"     # rund 9.000 Stellen, deshalb nur passende Titel
+# Rund 9.000 Stellen des öffentlichen Dienstes auf einmal, deshalb nur passende Titel.
+# Der Server ist langsam und zeitweise nicht erreichbar.
+# [[quelle]]
+# name = "service.bund.de"
+# art = "feed"
+# url = "https://www.service.bund.de/Content/Globals/Functions/RSSFeed/RSSGenerator_Stellen.xml"
+# nur = "museum|archiv|gedenk|kultur|geschicht|ausstellung"
 
 [[quelle]]
 name = "H-Soz-Kult"

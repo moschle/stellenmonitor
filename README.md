@@ -60,8 +60,9 @@ Für `seite` öffnet man die Stellenliste, vergleicht die Adressen von zwei, dre
 `muster`. Führen alle nach `/stellenangebote/irgendein-titel`, reicht `"/stellenangebote/[a-z0-9-]{12,}"`. Danach zeigt
 `--quellen`, ob es stimmt.
 
-Mit `nur` lässt sich jede Quelle auf passende Titel eingrenzen. Bei service.bund.de ist das nötig, dort stehen rund 9.000
-Stellen auf einmal.
+Mit `nur` lässt sich jede Quelle auf passende Titel eingrenzen. Beim Feed von service.bund.de ist das
+nötig, dort stehen rund 9.000 Stellen auf einmal. Er antwortet auch nicht immer und ist im Beispiel deshalb
+auskommentiert.
 
 Nicht erreichbar sind Seiten, die ihre Liste erst im Browser zusammenbauen, darunter Interamt und viele Landesportale.
 Dort hilft der Suchauftrag, den die Portale selbst anbieten. Der Stellenmonitor meldet sich mit eigenem Namen, wartet
