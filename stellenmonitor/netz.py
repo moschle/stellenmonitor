@@ -28,7 +28,7 @@ def _lade(url: str, kopf: dict | None = None) -> tuple[bytes, str, str]:
         time.sleep(warten)
     anfrage = urllib.request.Request(url, headers={"User-Agent": NAME, "Accept-Language": "de,en;q=0.7", **(kopf or {})})
     try:
-        with urllib.request.urlopen(anfrage, timeout=30) as r:
+        with urllib.request.urlopen(anfrage, timeout=90) as r:
             daten = r.read(GRENZE + 1)
             if len(daten) > GRENZE:
                 raise ValueError("Antwort zu groß")

@@ -38,6 +38,7 @@ tage = 21               # nichts Älteres
 name = "service.bund.de"
 art = "feed"
 url = "https://www.service.bund.de/Content/Globals/Functions/RSSFeed/RSSGenerator_Stellen.xml"
+nur = "museum|archiv|gedenk|kultur|geschicht|ausstellung"     # rund 9.000 Stellen, deshalb nur passende Titel
 
 [[quelle]]
 name = "H-Soz-Kult"
@@ -50,7 +51,6 @@ art = "seite"
 url = "https://www.museumsbund.de/stellenangebote/"
 muster = "/stellenangebote/[a-z0-9-]{12,}"      # so sehen die Adressen der einzelnen Stellen aus (regulärer Ausdruck)
 # seiten = 5            # blättert mit ?page=2 … weiter
-# nur = "volontariat"   # nur Titel, auf die das passt
 
 [mail]
 smtp = "smtp.gmail.com"
